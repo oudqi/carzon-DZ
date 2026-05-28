@@ -1,0 +1,1209 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--space-dark:#020817;
+--space-1:#060e27;
+--space-2:#0a1535;
+--space-3:#0d1d4a;
+--space-4:#112560;
+--blue-glow:#1a6ef5;
+--blue-bright:#2d84ff;
+--blue-light:#5aa8ff;
+--blue-accent:#00d4ff;
+--cyan:#00e5ff;
+--gold:#ffd700;
+--silver:#c0d4f0;
+--text-bright:#e8f4ff;
+--text-mid:#9bbdd8;
+--text-dim:#5a7a99;
+--card-bg:rgba(10,21,53,0.85);
+--card-border:rgba(26,110,245,0.25);
+--card-hover:rgba(26,110,245,0.4);
+--success:#00e676;
+--warning:#ff9800;
+--danger:#ff1744;
+--radius:12px;
+--radius-lg:20px;
+}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--space-dark);
+  color:var(--text-bright);
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+#starfield{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+.star{
+  position:absolute;border-radius:50%;
+  background:#fff;animation:twinkle 3s infinite;
+}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+@keyframes nebula{0%,100%{opacity:.4}50%{opacity:.7}}
+.nebula{
+  position:fixed;border-radius:50%;filter:blur(80px);
+  pointer-events:none;z-index:0;animation:nebula 8s ease-in-out infinite;
+}
+#nb1{width:500px;height:400px;background:radial-gradient(circle,rgba(26,110,245,.3),transparent);top:-100px;right:-100px}
+#nb2{width:400px;height:350px;background:radial-gradient(circle,rgba(0,229,255,.2),transparent);bottom:0;left:-50px;animation-delay:4s}
+#nb3{width:300px;height:300px;background:radial-gradient(circle,rgba(100,50,255,.15),transparent);top:40%;left:40%;animation-delay:2s}
+
+.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;
+  background:rgba(6,14,39,.9);
+  border-bottom:1px solid var(--card-border);
+  backdrop-filter:blur(16px);
+  position:sticky;top:0;z-index:100;
+}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,#1a6ef5,#00d4ff);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:#fff;font-weight:900;
+  box-shadow:0 0 20px rgba(26,110,245,.5);
+}
+.logo-text{display:flex;flex-direction:column;line-height:1.1}
+.logo-text span:first-child{font-size:17px;font-weight:800;color:var(--blue-bright)}
+.logo-text span:last-child{font-size:10px;color:var(--text-mid);font-weight:400}
+.nav{display:flex;gap:4px}
+.nav-btn{
+  padding:8px 16px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:var(--text-mid);font-family:'Cairo',sans-serif;
+  font-size:13px;cursor:pointer;transition:.25s;display:flex;align-items:center;gap:6px;
+}
+.nav-btn:hover,.nav-btn.active{
+  background:rgba(26,110,245,.15);border-color:var(--card-border);color:var(--blue-bright);
+}
+.topbar-actions{display:flex;gap:8px;align-items:center}
+.btn-cart{
+  position:relative;width:40px;height:40px;border-radius:10px;
+  border:1px solid var(--card-border);background:rgba(26,110,245,.1);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  color:var(--text-bright);font-size:18px;transition:.25s;
+}
+.btn-cart:hover{background:rgba(26,110,245,.25);border-color:var(--blue-glow)}
+.cart-badge{
+  position:absolute;top:-5px;right:-5px;width:18px;height:18px;
+  border-radius:50%;background:var(--danger);font-size:10px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;
+}
+.btn-admin{
+  padding:8px 16px;border-radius:10px;
+  background:linear-gradient(135deg,#1a6ef5,#00d4ff);
+  border:none;color:#fff;font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:600;cursor:pointer;transition:.25s;
+  display:flex;align-items:center;gap:6px;
+}
+.btn-admin:hover{box-shadow:0 0 20px rgba(26,110,245,.5);transform:translateY(-1px)}
+
+.main{flex:1;padding:0 24px 40px}
+
+.hero{
+  text-align:center;padding:60px 20px 40px;
+  background:linear-gradient(180deg,rgba(26,110,245,.08),transparent);
+  border-radius:24px;margin:20px 0 32px;
+  border:1px solid var(--card-border);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at top,rgba(0,212,255,.08),transparent 60%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 16px;border-radius:100px;
+  background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);
+  color:var(--cyan);font-size:12px;font-weight:600;margin-bottom:16px;
+}
+.hero h1{font-size:38px;font-weight:900;line-height:1.2;margin-bottom:12px}
+.hero h1 span{
+  background:linear-gradient(135deg,#2d84ff,#00d4ff,#00e676);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{color:var(--text-mid);font-size:15px;max-width:600px;margin:0 auto 28px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  padding:12px 28px;border-radius:12px;
+  background:linear-gradient(135deg,#1a6ef5,#00aaff);
+  border:none;color:#fff;font-family:'Cairo',sans-serif;
+  font-size:14px;font-weight:700;cursor:pointer;transition:.25s;
+  display:flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{box-shadow:0 8px 24px rgba(26,110,245,.4);transform:translateY(-2px)}
+.btn-outline{
+  padding:12px 28px;border-radius:12px;
+  background:rgba(26,110,245,.1);
+  border:1px solid var(--card-border);color:var(--blue-light);
+  font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:.25s;
+  display:flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{background:rgba(26,110,245,.2);border-color:var(--blue-glow)}
+
+.stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;
+}
+.stat-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:var(--radius);padding:20px;text-align:center;
+  backdrop-filter:blur(12px);transition:.25s;
+}
+.stat-card:hover{border-color:var(--blue-glow);box-shadow:0 0 20px rgba(26,110,245,.15)}
+.stat-icon{font-size:28px;margin-bottom:8px}
+.stat-val{font-size:24px;font-weight:800;color:var(--blue-bright)}
+.stat-lbl{font-size:12px;color:var(--text-mid)}
+
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.section-title{font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}
+.section-title i{color:var(--blue-bright)}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 12px;border-radius:100px;font-size:11px;font-weight:600;
+}
+.badge-blue{background:rgba(26,110,245,.15);color:var(--blue-light);border:1px solid rgba(26,110,245,.3)}
+.badge-cyan{background:rgba(0,229,255,.12);color:var(--cyan);border:1px solid rgba(0,229,255,.25)}
+.badge-gold{background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.25)}
+.badge-green{background:rgba(0,230,118,.1);color:var(--success);border:1px solid rgba(0,230,118,.25)}
+.badge-red{background:rgba(255,23,68,.1);color:#ff6b8a;border:1px solid rgba(255,23,68,.25)}
+
+.filter-bar{
+  display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;
+}
+.filter-btn{
+  padding:7px 16px;border-radius:100px;
+  background:rgba(26,110,245,.08);border:1px solid var(--card-border);
+  color:var(--text-mid);font-family:'Cairo',sans-serif;font-size:12px;
+  cursor:pointer;transition:.2s;
+}
+.filter-btn:hover,.filter-btn.active{
+  background:rgba(26,110,245,.2);border-color:var(--blue-glow);color:var(--blue-bright);
+}
+
+.products-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;
+}
+.product-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:var(--radius-lg);overflow:hidden;
+  transition:.3s;cursor:pointer;backdrop-filter:blur(12px);
+}
+.product-card:hover{
+  border-color:var(--blue-glow);
+  box-shadow:0 12px 40px rgba(26,110,245,.2);
+  transform:translateY(-4px);
+}
+.product-img{
+  height:160px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(26,110,245,.1),rgba(0,212,255,.05));
+  font-size:60px;position:relative;overflow:hidden;
+}
+.product-img::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(26,110,245,.1),transparent);
+}
+.product-body{padding:16px}
+.product-name{font-size:14px;font-weight:700;margin-bottom:6px;color:var(--text-bright)}
+.product-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.product-cat{font-size:11px;color:var(--text-dim)}
+.product-rating{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--gold)}
+.product-price{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.price{font-size:18px;font-weight:800;color:var(--blue-bright)}
+.price-old{font-size:12px;color:var(--text-dim);text-decoration:line-through}
+.btn-add{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,#1a6ef5,#00aaff);
+  border:none;color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;transition:.25s;
+}
+.btn-add:hover{transform:scale(1.1);box-shadow:0 4px 16px rgba(26,110,245,.4)}
+.product-stock{
+  font-size:10px;padding:2px 8px;border-radius:100px;
+  background:rgba(0,230,118,.1);color:var(--success);
+  border:1px solid rgba(0,230,118,.2);
+  display:inline-block;margin-bottom:8px;
+}
+.product-stock.out{background:rgba(255,23,68,.1);color:#ff6b8a;border-color:rgba(255,23,68,.2)}
+
+/* Panel pages */
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Cart sidebar */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);
+  z-index:200;display:none;backdrop-filter:blur(4px);
+}
+.cart-overlay.open{display:flex;justify-content:flex-start}
+.cart-panel{
+  width:380px;background:var(--space-1);border-right:1px solid var(--card-border);
+  height:100%;overflow-y:auto;padding:24px;
+  animation:slideIn .3s ease;
+}
+@keyframes slideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.cart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.cart-header h2{font-size:20px;font-weight:800}
+.btn-close{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(255,255,255,.06);border:1px solid var(--card-border);
+  color:var(--text-bright);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+.cart-item{
+  display:flex;gap:12px;padding:14px 0;
+  border-bottom:1px solid rgba(26,110,245,.1);
+}
+.cart-item-img{
+  width:56px;height:56px;border-radius:10px;
+  background:rgba(26,110,245,.1);display:flex;align-items:center;
+  justify-content:center;font-size:26px;flex-shrink:0;
+}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:13px;font-weight:600;margin-bottom:4px}
+.cart-item-price{font-size:15px;font-weight:800;color:var(--blue-bright)}
+.cart-qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty-btn{
+  width:24px;height:24px;border-radius:6px;
+  background:rgba(26,110,245,.15);border:1px solid var(--card-border);
+  color:var(--text-bright);cursor:pointer;font-size:14px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;transition:.2s;
+}
+.qty-btn:hover{background:rgba(26,110,245,.3)}
+.qty-val{font-size:13px;font-weight:600;min-width:20px;text-align:center}
+.cart-total{
+  margin-top:20px;padding:16px;border-radius:var(--radius);
+  background:rgba(26,110,245,.08);border:1px solid var(--card-border);
+}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px}
+.cart-total-row.big{font-size:17px;font-weight:800;border-top:1px solid var(--card-border);padding-top:12px;margin-top:4px}
+.btn-checkout{
+  width:100%;margin-top:16px;padding:14px;border-radius:12px;
+  background:linear-gradient(135deg,#1a6ef5,#00aaff);
+  border:none;color:#fff;font-family:'Cairo',sans-serif;
+  font-size:15px;font-weight:700;cursor:pointer;transition:.25s;
+}
+.btn-checkout:hover{box-shadow:0 8px 24px rgba(26,110,245,.4)}
+
+/* Admin Login */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.8);
+  z-index:300;display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:var(--space-2);border:1px solid var(--card-border);
+  border-radius:24px;padding:40px;width:400px;
+  animation:scaleIn .3s ease;
+}
+@keyframes scaleIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-logo{text-align:center;margin-bottom:28px}
+.modal-logo .icon{
+  width:64px;height:64px;border-radius:18px;
+  background:linear-gradient(135deg,#1a6ef5,#00d4ff);
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;margin:0 auto 12px;
+  box-shadow:0 0 30px rgba(26,110,245,.4);
+}
+.modal h2{font-size:22px;font-weight:800;text-align:center;margin-bottom:6px}
+.modal p{font-size:13px;color:var(--text-mid);text-align:center}
+.input-group{margin-bottom:16px}
+.input-group label{display:block;font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:6px}
+.input-group input{
+  width:100%;padding:12px 14px;border-radius:10px;
+  background:rgba(255,255,255,.05);border:1px solid var(--card-border);
+  color:var(--text-bright);font-family:'Cairo',sans-serif;font-size:14px;
+  outline:none;transition:.2s;
+}
+.input-group input:focus{border-color:var(--blue-glow);box-shadow:0 0 0 3px rgba(26,110,245,.15)}
+.input-err{font-size:12px;color:#ff6b8a;margin-top:20px;text-align:center;display:none}
+.btn-login{
+  width:100%;padding:13px;border-radius:12px;margin-top:8px;
+  background:linear-gradient(135deg,#1a6ef5,#00aaff);
+  border:none;color:#fff;font-family:'Cairo',sans-serif;
+  font-size:15px;font-weight:700;cursor:pointer;transition:.25s;
+}
+.btn-login:hover{box-shadow:0 8px 24px rgba(26,110,245,.4)}
+
+/* Admin Panel */
+.admin-layout{display:grid;grid-template-columns:240px 1fr;gap:0;min-height:calc(100vh - 73px)}
+.admin-sidebar{
+  background:rgba(6,14,39,.95);border-left:1px solid var(--card-border);
+  padding:24px 0;position:sticky;top:73px;height:calc(100vh - 73px);overflow-y:auto;
+}
+.admin-nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 20px;color:var(--text-mid);font-size:13px;font-weight:500;
+  cursor:pointer;transition:.2s;border-right:3px solid transparent;
+}
+.admin-nav-item:hover{background:rgba(26,110,245,.1);color:var(--text-bright)}
+.admin-nav-item.active{
+  background:rgba(26,110,245,.12);color:var(--blue-bright);
+  border-right-color:var(--blue-glow);
+}
+.admin-nav-item i{font-size:18px}
+.admin-content{padding:28px;overflow-y:auto}
+
+/* Profile Card */
+.store-profile{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:24px;overflow:hidden;margin-bottom:24px;
+}
+.profile-cover{
+  height:180px;
+  background:linear-gradient(135deg,#0a2060,#112580,#0d3070);
+  position:relative;display:flex;align-items:flex-end;padding:20px;
+}
+.profile-cover-edit{
+  position:absolute;top:12px;left:12px;
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:#fff;font-size:16px;
+}
+.profile-stats-cover{display:flex;gap:24px;margin-right:auto}
+.p-stat{text-align:center}
+.p-stat .val{font-size:20px;font-weight:800;color:#fff}
+.p-stat .lbl{font-size:10px;color:rgba(255,255,255,.7)}
+.profile-avatar-wrap{
+  position:relative;margin-top:-40px;margin-right:20px;
+  width:90px;
+}
+.profile-avatar{
+  width:90px;height:90px;border-radius:24px;
+  background:linear-gradient(135deg,#1a6ef5,#00d4ff);
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;font-weight:900;color:#fff;
+  border:4px solid var(--space-2);
+  box-shadow:0 0 30px rgba(26,110,245,.4);
+}
+.profile-body{padding:16px 20px 20px}
+.profile-info{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
+.profile-name h3{font-size:22px;font-weight:800}
+.profile-name p{font-size:13px;color:var(--text-mid);margin-top:4px}
+.profile-verified{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;
+  background:rgba(26,110,245,.15);color:var(--blue-bright);
+  border:1px solid rgba(26,110,245,.3);margin-top:6px;
+}
+.profile-bio{
+  font-size:13px;color:var(--text-mid);line-height:1.7;
+  padding:14px;border-radius:12px;background:rgba(255,255,255,.03);
+  border:1px solid var(--card-border);margin-bottom:16px;
+}
+.profile-links{display:flex;gap:8px;flex-wrap:wrap}
+.profile-link{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:100px;
+  background:rgba(26,110,245,.08);border:1px solid var(--card-border);
+  color:var(--blue-light);font-size:12px;cursor:pointer;transition:.2s;
+}
+.profile-link:hover{background:rgba(26,110,245,.2);border-color:var(--blue-glow)}
+
+/* Orders table */
+.orders-table{width:100%;border-collapse:collapse}
+.orders-table th{
+  font-size:12px;font-weight:600;color:var(--text-dim);
+  padding:10px 14px;border-bottom:1px solid var(--card-border);
+  text-align:right;
+}
+.orders-table td{
+  padding:14px;border-bottom:1px solid rgba(26,110,245,.06);
+  font-size:13px;
+}
+.orders-table tr:hover td{background:rgba(26,110,245,.04)}
+.status-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;
+}
+.s-pending{background:rgba(255,152,0,.12);color:#ffb74d;border:1px solid rgba(255,152,0,.25)}
+.s-processing{background:rgba(26,110,245,.12);color:var(--blue-light);border:1px solid rgba(26,110,245,.25)}
+.s-done{background:rgba(0,230,118,.1);color:var(--success);border:1px solid rgba(0,230,118,.25)}
+.s-cancelled{background:rgba(255,23,68,.1);color:#ff6b8a;border:1px solid rgba(255,23,68,.2)}
+
+/* Add product form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:0}
+.form-group.full{grid-column:1/-1}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;padding:11px 14px;border-radius:10px;
+  background:rgba(255,255,255,.04);border:1px solid var(--card-border);
+  color:var(--text-bright);font-family:'Cairo',sans-serif;font-size:13px;
+  outline:none;transition:.2s;
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+  border-color:var(--blue-glow);background:rgba(26,110,245,.06);
+}
+.form-group select option{background:var(--space-2)}
+.form-group textarea{resize:vertical;min-height:90px}
+.img-upload{
+  border:2px dashed var(--card-border);border-radius:var(--radius);
+  padding:32px;text-align:center;cursor:pointer;transition:.2s;
+}
+.img-upload:hover{border-color:var(--blue-glow);background:rgba(26,110,245,.05)}
+.img-upload i{font-size:36px;color:var(--text-dim);margin-bottom:10px;display:block}
+.img-upload p{font-size:13px;color:var(--text-dim)}
+
+/* Chat */
+.chat-layout{display:grid;grid-template-columns:260px 1fr;gap:0;height:500px}
+.chat-list{border-left:1px solid var(--card-border);overflow-y:auto}
+.chat-user{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 16px;cursor:pointer;border-bottom:1px solid rgba(26,110,245,.06);
+  transition:.2s;
+}
+.chat-user:hover,.chat-user.active{background:rgba(26,110,245,.08)}
+.chat-avatar{
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,#1a6ef5,#00aaff);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.chat-user-info{flex:1;min-width:0}
+.chat-user-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.chat-user-last{font-size:11px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unread{
+  width:18px;height:18px;border-radius:50%;
+  background:var(--blue-bright);font-size:10px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;
+}
+.chat-main{display:flex;flex-direction:column;background:rgba(6,14,39,.5)}
+.chat-head{
+  display:flex;align-items:center;gap:12px;
+  padding:16px;border-bottom:1px solid var(--card-border);
+}
+.chat-head .chat-avatar{width:36px;height:36px;font-size:12px}
+.chat-head-name{font-size:14px;font-weight:700}
+.chat-head-status{font-size:11px;color:var(--success)}
+.messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{
+  max-width:70%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.6;
+}
+.msg.in{
+  background:rgba(26,110,245,.12);border:1px solid rgba(26,110,245,.2);
+  border-radius:14px 14px 14px 4px;align-self:flex-start;color:var(--text-bright);
+}
+.msg.out{
+  background:linear-gradient(135deg,rgba(26,110,245,.6),rgba(0,170,255,.4));
+  border-radius:14px 14px 4px 14px;align-self:flex-end;color:#fff;
+}
+.msg-time{font-size:10px;opacity:.6;margin-top:4px}
+.chat-input{
+  display:flex;gap:8px;padding:14px;border-top:1px solid var(--card-border);
+}
+.chat-input input{
+  flex:1;padding:10px 14px;border-radius:10px;
+  background:rgba(255,255,255,.05);border:1px solid var(--card-border);
+  color:var(--text-bright);font-family:'Cairo',sans-serif;font-size:13px;outline:none;
+}
+.btn-send{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,#1a6ef5,#00aaff);
+  border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:18px;transition:.25s;
+}
+.btn-send:hover{box-shadow:0 4px 14px rgba(26,110,245,.4)}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
+  background:rgba(10,21,53,.95);border:1px solid var(--blue-glow);
+  padding:12px 24px;border-radius:12px;font-size:14px;font-weight:600;
+  color:var(--text-bright);z-index:500;opacity:0;transition:.3s;pointer-events:none;
+  backdrop-filter:blur(12px);display:flex;align-items:center;gap:8px;
+}
+.toast.show{opacity:1}
+
+/* Notification dot */
+.notif-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--cyan);
+  display:inline-block;margin-right:4px;animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,229,255,.5)}50%{box-shadow:0 0 0 6px rgba(0,229,255,0)}}
+
+/* Responsive */
+@media(max-width:768px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr}
+  .admin-layout{grid-template-columns:1fr}
+  .chat-layout{grid-template-columns:1fr;height:auto}
+}
+</style>
+
+</head>
+<body>
+
+<div id="starfield"></div>
+<div class="nebula" id="nb1"></div>
+<div class="nebula" id="nb2"></div>
+<div class="nebula" id="nb3"></div>
+
+<!-- TOP BAR -->
+<div class="app">
+<div class="topbar">
+  <div class="logo" onclick="nav('home')">
+    <div class="logo-icon">C</div>
+    <div class="logo-text">
+      <span>Carzon DZ</span>
+      <span>SALMI AUTO PARTS</span>
+    </div>
+  </div>
+  <div class="nav" id="userNav">
+    <button class="nav-btn active" onclick="nav('home')"><i class="ti ti-home"></i>الرئيسية</button>
+    <button class="nav-btn" onclick="nav('shop')"><i class="ti ti-shopping-bag"></i>المحل</button>
+    <button class="nav-btn" onclick="nav('contact')"><i class="ti ti-message-circle"></i>التواصل</button>
+  </div>
+  <div class="topbar-actions">
+    <div class="btn-cart" onclick="openCart()">
+      <i class="ti ti-shopping-cart"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </div>
+    <button class="btn-admin" onclick="openAdminLogin()">
+      <i class="ti ti-shield-lock"></i>لوحة الإدارة
+    </button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="pageHome">
+    <div class="hero">
+      <div class="hero-badge"><span class="notif-dot"></span>المتجر مفتوح الآن</div>
+      <h1>قطع غيار <span>احترافية</span><br>لجميع السيارات</h1>
+      <p>أفضل قطع الغيار الأصلية والبديلة بأسعار تنافسية — شحن سريع لكل ولايات الجزائر</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="nav('shop')"><i class="ti ti-shopping-bag"></i>تسوق الآن</button>
+        <button class="btn-outline" onclick="nav('contact')"><i class="ti ti-message-circle"></i>تواصل معنا</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">🔧</div>
+        <div class="stat-val">+850</div>
+        <div class="stat-lbl">منتج متاح</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🚗</div>
+        <div class="stat-val">+120</div>
+        <div class="stat-lbl">ماركة سيارة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-val">+2.4k</div>
+        <div class="stat-lbl">طلب مُسلّم</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-val">4.9</div>
+        <div class="stat-lbl">تقييم العملاء</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title"><i class="ti ti-bolt"></i>أبرز المنتجات</div>
+      <span class="badge badge-cyan">جديد</span>
+    </div>
+    <div class="products-grid" id="homeProducts"></div>
+  </div>
+
+  <!-- SHOP PAGE -->
+  <div class="page" id="pageShop">
+    <div class="section-header">
+      <div class="section-title"><i class="ti ti-shopping-bag"></i>المحل</div>
+      <span class="badge badge-blue" id="shopCount">0 منتج</span>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all',this)">الكل</button>
+      <button class="filter-btn" onclick="filterProducts('محرك',this)">محرك</button>
+      <button class="filter-btn" onclick="filterProducts('فرامل',this)">فرامل</button>
+      <button class="filter-btn" onclick="filterProducts('كهرباء',this)">كهرباء</button>
+      <button class="filter-btn" onclick="filterProducts('تعليق',this)">تعليق</button>
+      <button class="filter-btn" onclick="filterProducts('هيكل',this)">هيكل</button>
+    </div>
+    <div class="products-grid" id="shopProducts"></div>
+  </div>
+
+  <!-- CONTACT PAGE (user) -->
+  <div class="page" id="pageContact">
+    <div class="section-title" style="margin-bottom:20px"><i class="ti ti-message-circle"></i>التواصل مع المسؤولين</div>
+    <div class="product-card" style="border-radius:20px;overflow:hidden">
+      <div class="chat-layout">
+        <div class="chat-list">
+          <div class="chat-user active">
+            <div class="chat-avatar">AD</div>
+            <div class="chat-user-info">
+              <div class="chat-user-name">فريق Carzon DZ</div>
+              <div class="chat-user-last">كيف نساعدك اليوم؟</div>
+            </div>
+          </div>
+          <div class="chat-user">
+            <div class="chat-avatar" style="background:linear-gradient(135deg,#00c6a0,#00e5ff)">S</div>
+            <div class="chat-user-info">
+              <div class="chat-user-name">سالمي للدعم الفني</div>
+              <div class="chat-user-last">الدعم التقني والطلبات</div>
+            </div>
+          </div>
+        </div>
+        <div class="chat-main">
+          <div class="chat-head">
+            <div class="chat-avatar">AD</div>
+            <div>
+              <div class="chat-head-name">فريق Carzon DZ</div>
+              <div class="chat-head-status">● متصل الآن</div>
+            </div>
+          </div>
+          <div class="messages" id="userMessages">
+            <div class="msg in">مرحباً! كيف نساعدك اليوم؟ <div class="msg-time">10:30</div></div>
+            <div class="msg in">يمكنك السؤال عن أي قطعة غيار أو حالة طلبك 🔧 <div class="msg-time">10:31</div></div>
+          </div>
+          <div class="chat-input">
+            <input type="text" id="userMsgInput" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter')sendUserMsg()">
+            <button class="btn-send" onclick="sendUserMsg()"><i class="ti ti-send"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main -->
+</div><!-- end app -->
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOut(event)">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h2><i class="ti ti-shopping-cart" style="color:var(--blue-bright)"></i> سلة الشراء</h2>
+      <button class="btn-close" onclick="closeCart()"><i class="ti ti-x"></i></button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotalBox" style="display:none">
+      <div class="cart-total-row"><span>المجموع الفرعي</span><span id="cartSubtotal">0 دج</span></div>
+      <div class="cart-total-row"><span>الشحن</span><span style="color:var(--success)">مجاني</span></div>
+      <div class="cart-total-row big"><span>الإجمالي</span><span id="cartTotal" style="color:var(--blue-bright)">0 دج</span></div>
+      <button class="btn-checkout" onclick="checkout()"><i class="ti ti-truck"></i> إتمام الشراء</button>
+    </div>
+    <div id="cartEmpty" style="text-align:center;padding:40px 0;color:var(--text-dim)">
+      <i class="ti ti-shopping-cart-off" style="font-size:48px;display:block;margin-bottom:12px"></i>
+      السلة فارغة
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-backdrop" id="adminLogin">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-logo">
+      <div class="icon"><i class="ti ti-shield-lock" style="font-size:32px"></i></div>
+      <h2>دخول المسؤول</h2>
+      <p>Carzon DZ SALMI — لوحة الإدارة</p>
+    </div>
+    <div class="input-group">
+      <label>اسم المستخدم</label>
+      <input type="text" id="adminUser" placeholder="admin" value="admin">
+    </div>
+    <div class="input-group">
+      <label>كلمة المرور</label>
+      <input type="password" id="adminPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="input-err" id="loginErr">❌ كلمة المرور غير صحيحة</div>
+    <button class="btn-login" onclick="doLogin()"><i class="ti ti-login"></i> دخول</button>
+    <button class="btn-outline" style="width:100%;margin-top:10px" onclick="closeAdminLogin()">إلغاء</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div style="display:none" id="adminPanelWrap">
+<div class="admin-layout">
+  <div class="admin-sidebar">
+    <div style="padding:0 16px 20px;border-bottom:1px solid var(--card-border);margin-bottom:12px">
+      <div style="font-size:11px;color:var(--text-dim);font-weight:600;margin-bottom:4px">لوحة التحكم</div>
+      <div style="font-size:14px;font-weight:700;color:var(--blue-bright)">Carzon DZ SALMI</div>
+    </div>
+    <div class="admin-nav-item active" onclick="adminNav('profile',this)"><i class="ti ti-building-store"></i>بروفايل المتجر</div>
+    <div class="admin-nav-item" onclick="adminNav('addProduct',this)"><i class="ti ti-circle-plus"></i>إضافة منتج</div>
+    <div class="admin-nav-item" onclick="adminNav('manageProducts',this)"><i class="ti ti-packages"></i>إدارة المنتجات</div>
+    <div class="admin-nav-item" onclick="adminNav('orders',this)"><i class="ti ti-receipt"></i>الطلبات</div>
+    <div class="admin-nav-item" onclick="adminNav('adminChat',this)"><i class="ti ti-messages"></i>التواصل <span class="unread" style="margin-right:auto">3</span></div>
+    <div class="admin-nav-item" style="margin-top:auto" onclick="logoutAdmin()"><i class="ti ti-logout"></i>تسجيل الخروج</div>
+  </div>
+  <div class="admin-content" id="adminContent"></div>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// Stars
+const sf=document.getElementById('starfield');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*2.5+.5;
+  s.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;
+  sf.appendChild(s);
+}
+
+// Products data
+let products=[
+  {id:1,name:'فلتر زيت بوش',cat:'محرك',price:1200,old:1500,emoji:'🔩',rating:4.8,stock:true,desc:'فلتر زيت عالي الجودة يناسب معظم السيارات الأوروبية'},
+  {id:2,name:'فرامل ديسك أمامية',cat:'فرامل',price:4500,old:5200,emoji:'⚙️',rating:4.9,stock:true,desc:'تضمن توقف آمن وسريع'},
+  {id:3,name:'بطارية 70Ah Varta',cat:'كهرباء',price:8500,old:0,emoji:'🔋',rating:4.7,stock:true,desc:'بطارية ألمانية الصنع تدوم 5 سنوات'},
+  {id:4,name:'مشعة تبريد ألمنيوم',cat:'محرك',price:6200,old:7000,emoji:'🌡️',rating:4.6,stock:false,desc:'مشعة عالية الأداء للتبريد المثالي'},
+  {id:5,name:'حزام توقيت كامل',cat:'محرك',price:3200,old:0,emoji:'🔄',rating:4.9,stock:true,desc:'طقم حزام توقيت شامل مع بكرات'},
+  {id:6,name:'مساعد خلفي',cat:'تعليق',price:2800,old:3400,emoji:'🔧',rating:4.5,stock:true,desc:'مساعد خلفي لتعليق سلس ومريح'},
+  {id:7,name:'مرآة جانبية يسار',cat:'هيكل',price:1800,old:0,emoji:'🪞',rating:4.3,stock:true,desc:'مرآة أصلية مع محرك كهربائي'},
+  {id:8,name:'فيلتر هواء ماكسيم',cat:'محرك',price:950,old:1200,emoji:'💨',rating:4.7,stock:true,desc:'فلتر هواء عالي الأداء يحمي المحرك'},
+];
+
+let cart={};
+let currentFilter='all';
+
+function renderProducts(list,targetId){
+  const el=document.getElementById(targetId);
+  if(!el)return;
+  el.innerHTML=list.map(p=>`
+    <div class="product-card">
+      <div class="product-img">${p.emoji}</div>
+      <div class="product-body">
+        <div class="product-stock ${p.stock?'':'out'}">${p.stock?'✓ متوفر':'✗ نفد'}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-meta">
+          <span class="product-cat">${p.cat}</span>
+          <span class="product-rating">★ ${p.rating}</span>
+        </div>
+        <div class="product-price">
+          <div>
+            <span class="price">${p.price.toLocaleString()} دج</span>
+            ${p.old?`<br><span class="price-old">${p.old.toLocaleString()} دج</span>`:''}
+          </div>
+          ${p.stock?`<button class="btn-add" onclick="addToCart(${p.id},event)"><i class="ti ti-plus"></i></button>`:'<span style="font-size:11px;color:var(--text-dim)">نفد</span>'}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderHome(){renderProducts(products.slice(0,8),'homeProducts')}
+function renderShop(){
+  let list=currentFilter==='all'?products:products.filter(p=>p.cat===currentFilter);
+  renderProducts(list,'shopProducts');
+  document.getElementById('shopCount').textContent=list.length+' منتج';
+}
+
+function filterProducts(cat,btn){
+  currentFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderShop();
+}
+
+function addToCart(id,e){
+  e&&e.stopPropagation();
+  const p=products.find(x=>x.id===id);
+  if(!p||!p.stock)return;
+  cart[id]=cart[id]?{...cart[id],qty:cart[id].qty+1}:{...p,qty:1};
+  updateCartBadge();
+  showToast('✓ أُضيف إلى السلة: '+p.name);
+}
+
+function updateCartBadge(){
+  const total=Object.values(cart).reduce((a,x)=>a+x.qty,0);
+  document.getElementById('cartBadge').textContent=total;
+}
+
+function openCart(){
+  document.getElementById('cartOverlay').classList.add('open');
+  renderCart();
+}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open')}
+function closeCartOut(e){if(e.target===document.getElementById('cartOverlay'))closeCart()}
+
+function renderCart(){
+  const items=Object.values(cart);
+  const el=document.getElementById('cartItems');
+  if(!items.length){
+    el.innerHTML='';
+    document.getElementById('cartEmpty').style.display='block';
+    document.getElementById('cartTotalBox').style.display='none';
+    return;
+  }
+  document.getElementById('cartEmpty').style.display='none';
+  document.getElementById('cartTotalBox').style.display='block';
+  el.innerHTML=items.map(i=>`
+    <div class="cart-item">
+      <div class="cart-item-img">${i.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-price">${(i.price*i.qty).toLocaleString()} دج</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+          <span class="qty-val">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+          <button class="qty-btn" onclick="removeItem(${i.id})" style="margin-right:8px;color:#ff6b8a"><i class="ti ti-trash" style="font-size:13px"></i></button>
+        </div>
+      </div>
+    </div>`).join('');
+  const sub=items.reduce((a,x)=>a+x.price*x.qty,0);
+  document.getElementById('cartSubtotal').textContent=sub.toLocaleString()+' دج';
+  document.getElementById('cartTotal').textContent=sub.toLocaleString()+' دج';
+}
+
+function changeQty(id,d){
+  if(!cart[id])return;
+  cart[id].qty+=d;
+  if(cart[id].qty<=0)delete cart[id];
+  updateCartBadge();renderCart();
+}
+function removeItem(id){delete cart[id];updateCartBadge();renderCart()}
+
+function checkout(){
+  cart={};updateCartBadge();closeCart();
+  showToast('🎉 تم إرسال طلبك بنجاح! سيتواصل معك فريقنا قريباً');
+}
+
+// Navigation
+function nav(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const map={home:'pageHome',shop:'pageShop',contact:'pageContact'};
+  document.getElementById(map[page]).classList.add('active');
+  const navMap={home:0,shop:1,contact:2};
+  document.querySelectorAll('#userNav .nav-btn')[navMap[page]].classList.add('active');
+  if(page==='shop')renderShop();
+}
+
+// Admin
+function openAdminLogin(){document.getElementById('adminLogin').classList.add('open')}
+function closeAdminLogin(){document.getElementById('adminLogin').classList.remove('open');document.getElementById('loginErr').style.display='none'}
+
+function doLogin(){
+  const pw=document.getElementById('adminPass').value;
+  if(pw==='admin1230'){
+    closeAdminLogin();
+    showAdminPanel();
+  } else {
+    document.getElementById('loginErr').style.display='block';
+    document.getElementById('adminPass').style.borderColor='var(--danger)';
+    setTimeout(()=>document.getElementById('adminPass').style.borderColor='',2000);
+  }
+}
+
+function showAdminPanel(){
+  document.querySelector('.app').style.display='none';
+  document.getElementById('adminPanelWrap').style.display='block';
+  adminNav('profile',document.querySelector('.admin-nav-item'));
+  // Show topbar still
+  document.querySelector('.topbar').style.display='flex';
+}
+
+function logoutAdmin(){
+  document.getElementById('adminPanelWrap').style.display='none';
+  document.querySelector('.app').style.display='flex';
+  showToast('تم تسجيل الخروج بنجاح');
+}
+
+function adminNav(section, el){
+  document.querySelectorAll('.admin-nav-item').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  const c=document.getElementById('adminContent');
+  if(section==='profile') renderAdminProfile(c);
+  else if(section==='addProduct') renderAddProduct(c);
+  else if(section==='manageProducts') renderManageProducts(c);
+  else if(section==='orders') renderOrders(c);
+  else if(section==='adminChat') renderAdminChat(c);
+}
+
+function renderAdminProfile(c){
+  c.innerHTML=`
+    <div class="store-profile">
+      <div class="profile-cover">
+        <div class="profile-cover-edit" onclick="showToast('يمكنك تغيير صورة الغلاف')"><i class="ti ti-camera"></i></div>
+        <div class="profile-stats-cover">
+          <div class="p-stat"><div class="val">${products.length}</div><div class="lbl">منتج</div></div>
+          <div class="p-stat"><div class="val">2.4k</div><div class="lbl">طلب</div></div>
+          <div class="p-stat"><div class="val">4.9★</div><div class="lbl">تقييم</div></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;padding:0 20px">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar">C</div>
+          <div style="position:absolute;bottom:-4px;left:-4px;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#1a6ef5,#00aaff);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:#fff" onclick="showToast('يمكنك تغيير صورة البروفايل')"><i class="ti ti-camera"></i></div>
+        </div>
+        <div style="flex:1;margin:8px 16px">
+          <div class="profile-verified"><i class="ti ti-rosette-discount-check" style="font-size:14px"></i>متجر موثّق</div>
+        </div>
+        <button class="btn-outline" style="margin-top:8px" onclick="showToast('تم حفظ التعديلات')"><i class="ti ti-edit"></i>تعديل البروفايل</button>
+      </div>
+      <div class="profile-body">
+        <div class="profile-info">
+          <div class="profile-name">
+            <h3>Carzon DZ SALMI</h3>
+            <p>@carzon_dz_salmi · قسنطينة، الجزائر</p>
+          </div>
+        </div>
+        <div class="profile-bio">
+          🔧 متخصصون في قطع غيار السيارات الأصلية والبديلة لجميع الماركات<br>
+          🚗 نوفر أكثر من 850 قطعة غيار بأسعار منافسة<br>
+          📦 شحن سريع لجميع ولايات الجزائر | ضمان الجودة
+        </div>
+        <div style="margin-bottom:16px">
+          <div class="form-grid">
+            <div class="form-group"><label>اسم المتجر</label><input value="Carzon DZ SALMI"></div>
+            <div class="form-group"><label>الموقع</label><input value="قسنطينة، الجزائر"></div>
+            <div class="form-group"><label>البريد الإلكتروني</label><input value="contact@carzon-dz.com"></div>
+            <div class="form-group"><label>رقم الهاتف</label><input value="+213 555 123 456"></div>
+            <div class="form-group full"><label>نبذة عن المتجر</label><textarea>متخصصون في قطع غيار السيارات الأصلية والبديلة لجميع الماركات العالمية. نوفر أكثر من 850 منتج بأسعار تنافسية مع ضمان الجودة.</textarea></div>
+          </div>
+        </div>
+        <div class="profile-links">
+          <div class="profile-link"><i class="ti ti-brand-instagram" style="font-size:16px"></i>carzon_dz</div>
+          <div class="profile-link"><i class="ti ti-brand-facebook" style="font-size:16px"></i>Carzon DZ</div>
+          <div class="profile-link"><i class="ti ti-brand-whatsapp" style="font-size:16px"></i>WhatsApp</div>
+          <div class="profile-link"><i class="ti ti-globe" style="font-size:16px"></i>carzon-dz.com</div>
+        </div>
+        <button class="btn-primary" style="margin-top:20px" onclick="showToast('✓ تم حفظ إعدادات المتجر')"><i class="ti ti-device-floppy"></i>حفظ التغييرات</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderAddProduct(c){
+  c.innerHTML=`
+    <div style="max-width:700px">
+      <div class="section-title" style="margin-bottom:24px"><i class="ti ti-circle-plus"></i>إضافة منتج جديد</div>
+      <div class="product-card" style="border-radius:20px;padding:28px">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>صورة المنتج</label>
+            <div class="img-upload" onclick="showToast('اختر صورة من جهازك')">
+              <i class="ti ti-cloud-upload"></i>
+              <p>انقر لرفع صورة المنتج<br><span style="font-size:11px;color:var(--text-dim)">PNG, JPG حتى 5MB</span></p>
+            </div>
+          </div>
+          <div class="form-group"><label>اسم المنتج</label><input placeholder="مثال: فلتر زيت بوش" id="newName"></div>
+          <div class="form-group"><label>الفئة</label><select id="newCat"><option>محرك</option><option>فرامل</option><option>كهرباء</option><option>تعليق</option><option>هيكل</option></select></div>
+          <div class="form-group"><label>السعر (دج)</label><input type="number" placeholder="1200" id="newPrice"></div>
+          <div class="form-group"><label>السعر القديم (اختياري)</label><input type="number" placeholder="1500" id="newOld"></div>
+          <div class="form-group full"><label>الوصف</label><textarea placeholder="وصف تفصيلي للمنتج..." id="newDesc"></textarea></div>
+          <div class="form-group"><label>الكمية المتوفرة</label><input type="number" placeholder="50" id="newQty"></div>
+          <div class="form-group"><label>الرمز التعبيري (Emoji)</label><input placeholder="🔧" id="newEmoji" maxlength="2"></div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:20px">
+          <button class="btn-primary" onclick="addProduct()"><i class="ti ti-plus"></i>إضافة المنتج</button>
+          <button class="btn-outline" onclick="showToast('تم الإلغاء')">إلغاء</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function addProduct(){
+  const name=document.getElementById('newName').value;
+  const price=parseInt(document.getElementById('newPrice').value)||0;
+  const cat=document.getElementById('newCat').value;
+  const emoji=document.getElementById('newEmoji').value||'📦';
+  const desc=document.getElementById('newDesc').value;
+  const old=parseInt(document.getElementById('newOld').value)||0;
+  if(!name||!price){showToast('⚠️ يرجى ملء الاسم والسعر');return}
+  const id=Date.now();
+  products.push({id,name,cat,price,old,emoji,rating:5,stock:true,desc});
+  showToast('✓ تم إضافة المنتج: '+name);
+}
+
+function renderManageProducts(c){
+  c.innerHTML=`
+    <div class="section-title" style="margin-bottom:20px"><i class="ti ti-packages"></i>إدارة المنتجات (${products.length})</div>
+    <div style="overflow-x:auto">
+      <table class="orders-table" style="width:100%">
+        <thead><tr>
+          <th>المنتج</th><th>الفئة</th><th>السعر</th><th>الحالة</th><th>الإجراء</th>
+        </tr></thead>
+        <tbody>${products.map(p=>`
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">${p.emoji}</span><div><div style="font-weight:600">${p.name}</div><div style="font-size:11px;color:var(--text-dim)">${p.desc?.slice(0,40)}...</div></div></div></td>
+            <td><span class="badge badge-blue">${p.cat}</span></td>
+            <td style="font-weight:700;color:var(--blue-bright)">${p.price.toLocaleString()} دج</td>
+            <td><span class="status-badge ${p.stock?'s-done':'s-cancelled'}">${p.stock?'متوفر':'نفد'}</span></td>
+            <td>
+              <div style="display:flex;gap:6px">
+                <button class="qty-btn" onclick="toggleStock(${p.id})" title="تغيير الحالة"><i class="ti ti-refresh" style="font-size:13px"></i></button>
+                <button class="qty-btn" onclick="deleteProduct(${p.id})" style="color:#ff6b8a" title="حذف"><i class="ti ti-trash" style="font-size:13px"></i></button>
+              </div>
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function toggleStock(id){
+  const p=products.find(x=>x.id===id);
+  if(p){p.stock=!p.stock;renderManageProducts(document.getElementById('adminContent'));showToast('تم تحديث حالة: '+p.name)}
+}
+function deleteProduct(id){
+  products=products.filter(x=>x.id!==id);
+  renderManageProducts(document.getElementById('adminContent'));
+  showToast('تم حذف المنتج');
+}
+
+const ordersData=[
+  {id:'#4521',user:'أحمد بلقاسم',product:'فلتر زيت بوش × 2',total:2400,status:'s-done',date:'28/05/2026'},
+  {id:'#4520',user:'كريم بن علي',product:'بطارية 70Ah Varta',total:8500,status:'s-processing',date:'28/05/2026'},
+  {id:'#4519',user:'سارة حمدي',product:'فرامل ديسك أمامية',total:4500,status:'s-pending',date:'27/05/2026'},
+  {id:'#4518',user:'يوسف مرابطي',product:'حزام توقيت كامل',total:3200,status:'s-done',date:'27/05/2026'},
+  {id:'#4517',user:'نور الدين صالح',product:'مساعد خلفي × 2',total:5600,status:'s-cancelled',date:'26/05/2026'},
+];
+
+function renderOrders(c){
+  c.innerHTML=`
+    <div class="section-title" style="margin-bottom:20px"><i class="ti ti-receipt"></i>معالجة الطلبات</div>
+    <div class="stats-row" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
+      <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-val">${ordersData.length}</div><div class="stat-lbl">إجمالي الطلبات</div></div>
+      <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-val">${ordersData.filter(x=>x.status==='s-pending').length}</div><div class="stat-lbl">قيد الانتظار</div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-val">${ordersData.filter(x=>x.status==='s-done').length}</div><div class="stat-lbl">مكتملة</div></div>
+      <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val">${ordersData.reduce((a,x)=>a+(x.status!=='s-cancelled'?x.total:0),0).toLocaleString()}</div><div class="stat-lbl">الإيرادات (دج)</div></div>
+    </div>
+    <div class="product-card" style="border-radius:16px;overflow:hidden">
+      <div style="overflow-x:auto">
+        <table class="orders-table">
+          <thead><tr><th>رقم الطلب</th><th>العميل</th><th>المنتجات</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th><th>إجراء</th></tr></thead>
+          <tbody>${ordersData.map(o=>`
+            <tr>
+              <td style="font-weight:700;color:var(--blue-bright)">${o.id}</td>
+              <td>${o.user}</td>
+              <td style="font-size:12px;color:var(--text-mid)">${o.product}</td>
+              <td style="font-weight:700">${o.total.toLocaleString()} دج</td>
+              <td><span class="status-badge ${o.status}">${{s_done:'مكتمل',s_processing:'قيد التجهيز',s_pending:'قيد الانتظار',s_cancelled:'ملغي'}[o.status.replace('-','_')]}</span></td>
+              <td style="color:var(--text-dim);font-size:12px">${o.date}</td>
+              <td>
+                <div style="display:flex;gap:6px">
+                  <button class="qty-btn" onclick="showToast('تم قبول الطلب ${o.id}')"><i class="ti ti-check" style="font-size:13px;color:var(--success)"></i></button>
+                  <button class="qty-btn" onclick="showToast('تم إلغاء الطلب ${o.id}')"><i class="ti ti-x" style="font-size:13px;color:#ff6b8a"></i></button>
+                </div>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+const userMessages_data=[
+  {user:'أحمد',msgs:['مرحباً، هل متوفر فلتر زيت بوش للبيجو 206؟','أريد معرفة سعر الشحن لبسكرة'],unread:2},
+  {user:'كريم',msgs:['متى سيصل طلبي رقم #4520؟'],unread:1},
+  {user:'سارة',msgs:['هل الفرامل متوفرة لرونو كليو؟'],unread:0},
+];
+let activeAdminChat=0;
+let adminMessages=[
+  [{role:'in',text:'مرحباً، هل متوفر فلتر زيت بوش للبيجو 206؟'},{role:'in',text:'أريد معرفة سعر الشحن لبسكرة'}],
+  [{role:'in',text:'متى سيصل طلبي رقم #4520؟'}],
+  [{role:'in',text:'هل الفرامل متوفرة لرونو كليو؟'}],
+];
+
+function renderAdminChat(c){
+  c.innerHTML=`
+    <div class="section-title" style="margin-bottom:20px"><i class="ti ti-messages"></i>التواصل مع المستخدمين</div>
+    <div class="product-card" style="border-radius:20px;overflow:hidden">
+      <div class="chat-layout">
+        <div class="chat-list" id="adminChatList">
+          ${userMessages_data.map((u,i)=>`
+            <div class="chat-user ${i===activeAdminChat?'active':''}" onclick="switchAdminChat(${i})">
+              <div class="chat-avatar" style="font-size:12px">${u.user.charAt(0)}</div>
+              <div class="chat-user-info">
+                <div class="chat-user-name">${u.user}</div>
+                <div class="chat-user-last">${u.msgs[u.msgs.length-1]}</div>
+              </div>
+              ${u.unread?`<span class="unread">${u.unread}</span>`:''}
+            </div>`).join('')}
+        </div>
+        <div class="chat-main">
+          <div class="chat-head">
+            <div class="chat-avatar" style="font-size:12px">${userMessages_data[activeAdminChat].user.charAt(0)}</div>
+            <div>
+              <div class="chat-head-name">${userMessages_data[activeAdminChat].user}</div>
+              <div class="chat-head-status">● متصل</div>
+            </div>
+          </div>
+          <div class="messages" id="adminMessages">
+            ${adminMessages[activeAdminChat].map(m=>`<div class="msg ${m.role}">${m.text}<div class="msg-time">اليوم</div></div>`).join('')}
+          </div>
+          <div class="chat-input">
+            <input type="text" id="adminMsgInput" placeholder="رد على ${userMessages_data[activeAdminChat].user}..." onkeydown="if(event.key==='Enter')sendAdminMsg()">
+            <button class="btn-send" onclick="sendAdminMsg()"><i class="ti ti-send"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function switchAdminChat(i){
+  activeAdminChat=i;
+  userMessages_data[i].unread=0;
+  renderAdminChat(document.getElementById('adminContent'));
+}
+
+function sendAdminMsg(){
+  const inp=document.getElementById('adminMsgInput');
+  if(!inp||!inp.value.trim())return;
+  adminMessages[activeAdminChat].push({role:'out',text:inp.value});
+  inp.value='';
+  renderAdminChat(document.getElementById('adminContent'));
+  const msgs=document.getElementById('adminMessages');
+  if(msgs)msgs.scrollTop=msgs.scrollHeight;
+}
+
+function sendUserMsg(){
+  const inp=document.getElementById('userMsgInput');
+  if(!inp||!inp.value.trim())return;
+  const msgs=document.getElementById('userMessages');
+  const div=document.createElement('div');
+  div.className='msg out';
+  div.innerHTML=inp.value+'<div class="msg-time">الآن</div>';
+  msgs.appendChild(div);
+  inp.value='';
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    const r=document.createElement('div');
+    r.className='msg in';
+    r.innerHTML='شكراً على رسالتك! سنرد عليك في أقرب وقت 🔧<div class="msg-time">الآن</div>';
+    msgs.appendChild(r);msgs.scrollTop=msgs.scrollHeight;
+  },1200);
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.innerHTML='<i class="ti ti-info-circle"></i> '+msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// Init
+renderHome();
+renderShop();
+</script>
+</body>
+</html>
